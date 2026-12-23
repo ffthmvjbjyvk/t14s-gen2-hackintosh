@@ -1,0 +1,7 @@
+*.kext/
+*.efi
+opencore-*.txt
+*.bak
+*.dmg
+*.chunklist
+.DS_Store
