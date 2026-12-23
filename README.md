@@ -8,11 +8,11 @@ Config and notes for running macOS Sequoia 15.8.5 on the **Lenovo ThinkPad T14s 
 
 ## Hardware (as tested)
 
-| | |
+| Item | Detail |
 |---|---|
 | Machine | ThinkPad T14s Gen 2 (Intel), 16 GB LPDDR4X |
 | CPU / iGPU | Core i5-1145G7, Iris Xe `8086:9a49` rev 01 |
-| Internal panel | **4K eDP**, 310x170 mm, DPCD rev 1.4 (see below) <!-- TODO: panel model if known --> |
+| Internal panel | **4K eDP**, 310x170 mm, DPCD rev 1.4 (see below) |
 | Wi-Fi / BT | Intel AX210 (`8086:2725`) |
 | Audio | Realtek ALC257 (AppleALC, layout-id 11) |
 | Touchpad | ELAN0676 (`04F3:3195`, I2C) |
@@ -60,13 +60,14 @@ Decoded: 4 lanes, rates 1.62 / 2.16 / 2.43 / 2.7 / 3.24 / 3.78 / 4.32 / 5.4 Gbps
 - **Wi-Fi in recovery**: ForbiddenItlwm (Tahoe/Sequoia build) gave a working Wi-Fi menu in recovery. The Big Sur `AirportItlwm` from the base EFI must be disabled on newer macOS.
 - **Bluetooth kexts**: `IntelBluetoothInjector` should stay disabled on Monterey+. `IntelBTPatcher` 2.5.0 is reported to panic on Sequoia, so it is disabled.
 - `-no_compat_check` is unnecessary with `MacBookPro16,2` on Sequoia/Tahoe.
-- **NVMe**: Samsung PM981-family SSDs are reported to cause kernel panics on macOS even with NVMeFix (see the Dortania Anti-Hackintosh Buyer's Guide). I run macOS from an external SSD. <!-- TODO: update if you install on the internal SSD -->
-- Boot-args in this config: see `config.plist` (`NVRAM → Add → 7C436110-…-FE41995C9F82 → boot-args`). <!-- TODO: paste the final boot-args here -->
-
+- **NVMe**: Samsung PM981-family SSDs are reported to cause kernel panics on macOS even with NVMeFix (see the Dortania Anti-Hackintosh Buyer's Guide). I run macOS from an external SSD.
+- Boot-args in this config: see `config.plist` (`NVRAM → Add → 7C436110-…-FE41995C9F82 → boot-args`).
 ## Versions
 
-OpenCore: <!-- TODO: version --> macOS: 15.8.5 (<!-- TODO: build number -->)
-WhateverXe 0.9.0, WhateverXe-Graphics 0.4.6, Lilu 1.7.2, ForbiddenItlwm 0.8.0-alpha.1 (Sequoia). Full list: [KEXTS.md](KEXTS.md).
+- macOS: 15.8.5
+- WhateverXe 0.9.0, WhateverXe-Graphics 0.4.6, Lilu 1.7.2, ForbiddenItlwm 0.8.0-alpha.1 (Sequoia)
+- Full kext list: [KEXTS.md](KEXTS.md)
+
 
 ## Credits
 
